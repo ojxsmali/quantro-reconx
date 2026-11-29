@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-paper: #f6f3ea;
+  --color-card: #fffdf7;
+  --color-ink: #121212;
+  --color-muted: #55524a;
+  --color-faint: #8d897d;
+  --color-rule: #d9d3c3;
+  --color-label: #ffd60a;
+  --color-stamp: #d7261e;
+  --color-fresh: #0e8a4f;
+  --color-shadow: #2f5bea;
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+.wide { font-stretch: 112%; }
+.narrow { font-stretch: 72%; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* hard-shadow "printed label" surfaces */
+.slab { background: var(--color-card); border: 2.5px solid var(--color-ink); box-shadow: 6px 6px 0 var(--color-ink); }
+
+/* buttons that physically press */
+.press {
+  border: 2.5px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  transition: transform 120ms cubic-bezier(.2,.9,.3,1.4), box-shadow 120ms ease-out, background-color 150ms;
+}
+.press:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--color-ink); }
+.press:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--color-ink); }
+.press:focus-visible { outline: 3px solid var(--color-shadow); outline-offset: 3px; }
+
+/* the rubber stamp */
+@keyframes stamp-in {
+  0% { transform: scale(2.4) rotate(var(--rot, -8deg)); opacity: 0; }
+  60% { transform: scale(0.92) rotate(var(--rot, -8deg)); opacity: 1; }
+  100% { transform: scale(1) rotate(var(--rot, -8deg)); opacity: 1; }
+}
+.stamp {
+  --rot: -8deg;
+  display: inline-block;
+  border: 4px solid currentColor;
+  padding: 4px 12px;
+  font-weight: 900;
+  font-stretch: 88%;
+  letter-spacing: 0.02em;
+  transform: rotate(var(--rot));
+  mix-blend-mode: multiply;
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.stamp-anim { animation: stamp-in 380ms cubic-bezier(.2,.9,.3,1.3) both; }
+
+/* perforated edge for the label */
+.perf { background-image: radial-gradient(circle at 8px 0, var(--color-paper) 6px, transparent 6.5px); background-size: 16px 12px; background-repeat: repeat-x; height: 12px; }
+
+input[type="range"] { accent-color: var(--color-ink); }
